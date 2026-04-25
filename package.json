@@ -1,22 +1,59 @@
 {
   "name": "koishi-plugin-theme-floral-coat",
-  "description": "",
-  "version": "0.0.1",
+  "description": "Floral coat theme",
+  "version": "1.14514.0",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
+  "scripts": {
+    "bump": "cd ../../ && yarn bump -3 theme-floral-coat",
+    "build": "cd ../../ && yarn build theme-floral-coat",
+    "pub": "cd ../../ && yarn pub theme-floral-coat",
+    "up": "npx npm-check -u --no-color"
+  },
   "files": [
     "lib",
     "dist"
   ],
+  "contributors": [
+    "pgnqukezrdxmhjso"
+  ],
+  "homepage": "https://github.com/pgnqukezrdxmhjso/koishi-plugin-theme-floral-coat",
+  "bugs": {
+    "url": "https://github.com/pgnqukezrdxmhjso/koishi-plugin-theme-floral-coat/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pgnqukezrdxmhjso/koishi-plugin-theme-floral-coat.git"
+  },
   "license": "MIT",
-  "scripts": {},
   "keywords": [
     "chatbot",
     "koishi",
-    "plugin"
+    "plugin",
+    "theme",
+    "floral coat"
   ],
-  "devDependencies": {},
   "peerDependencies": {
+    "@koishijs/plugin-console": "^5.30.11",
     "koishi": "^4.18.10"
+  },
+  "devDependencies": {
+    "@koishijs/client": "^5.30.11"
+  },
+  "koishi": {
+    "description": {
+      "en-US": "Floral coat theme",
+      "fr-FR": "Thème de la veste en coton fleurie",
+      "ja-JP": "花柄の綿入れテーマ",
+      "ko-KR": "꽃무늬 솜옷 테마",
+      "ru-RU": "Тема цветочного ватника",
+      "zh-CN": "花棉袄主题",
+      "zh-TW": "花棉襖主題"
+    },
+    "services": {
+      "required": [
+        "console"
+      ]
+    }
   }
 }

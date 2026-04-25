@@ -1,0 +1,96 @@
+@use "sass:color";
+
+:root,
+.theme-root {
+  @mixin apply-color-light($name, $base) {
+    --k-color-#{$name}: #{$base};
+    --k-color-#{$name}-shade: #{color.mix($base, #000, 90%)};
+    --k-color-#{$name}-tint: #{color.mix($base, #fff, 80%)};
+    --k-color-#{$name}-fade: #{color.adjust($base, $alpha: -0.9)};
+  }
+
+  @mixin apply-color-dark($name, $base) {
+    --k-color-#{$name}: #{$base};
+    --k-color-#{$name}-shade: #{color.mix($base, #000, 80%)};
+    --k-color-#{$name}-tint: #{color.mix($base, #fff, 90%)};
+    --k-color-#{$name}-fade: #{color.adjust($base, $alpha: -0.9)};
+  }
+
+  &[theme="floral-coat-light"] {
+    @mixin bg($a) {
+      background:
+        linear-gradient(rgba(255, 255, 255, $a), rgba(255, 255, 255, $a)),
+        url("./assets/phoenix_peony.png") repeat center center;
+    }
+    .layout-activity {
+      @include bg(0.75);
+    }
+
+    .layout-status {
+      @include bg(0.75);
+    }
+
+    .layout-container {
+      .layout-left {
+        @include bg(0.91);
+      }
+      .main-container {
+        .layout-header {
+          @include bg(0.77);
+        }
+        .layout-main {
+          &::before {
+            @include bg(0);
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            pointer-events: none;
+            opacity: 6%;
+          }
+        }
+      }
+    }
+  }
+
+  &[theme="floral-coat-dark"] {
+    @mixin bg($a) {
+      background:
+        linear-gradient(rgba(0, 0, 0, $a), rgba(0, 0, 0, $a)),
+        url("./assets/phoenix_peony.png") repeat center center;
+    }
+    .layout-activity {
+      @include bg(0.77);
+    }
+
+    .layout-status {
+      @include bg(0.77);
+    }
+
+    .layout-container {
+      .layout-left {
+        @include bg(0.91);
+      }
+      .main-container {
+        .layout-header {
+          @include bg(0.77);
+        }
+        .layout-main {
+          &::before {
+            @include bg(0);
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            pointer-events: none;
+            opacity: 3%;
+          }
+        }
+      }
+    }
+  }
+}
